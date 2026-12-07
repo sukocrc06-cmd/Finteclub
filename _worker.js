@@ -11,6 +11,23 @@ import { onRequest as adminUpload } from './functions/api/admin-upload.js';
 import { onRequest as submitMembership } from './functions/api/submit-membership.js';
 import { onRequest as submitQuestion } from './functions/api/submit-question.js';
 
+const SUB_PROJECTS = {
+    demo: 'REKABET',
+    fintelig: 'FINTELIG',
+};
+
+function matchSubProject(path) {
+    const m = path.match(/^\/([^\/]+)(\/.*)?$/);
+    if (!m) return null;
+    let seg;
+    try { seg = decodeURIComponent(m[1]); } catch (e) { seg = m[1]; }
+    const norm = seg.toLowerCase().replace(/i\u0307/g, 'i').replace(/\u0131/g, 'i');
+    const binding = SUB_PROJECTS[norm];
+    if (!binding) return null;
+    const rest = m[2] || '';
+    return { name: norm, binding, rest, canonical: m[1] === norm && rest.startsWith('/') };
+}
+
 const routes = {
     '/api/admin-login': adminLogin,
     '/api/admin-read': adminRead,
@@ -25,16 +42,18 @@ export default {
         const url = new URL(request.url);
         const path = url.pathname;
 
-        // /demo -> rekabet-testi Worker'ı (service binding: REKABET)
-        // Büyük/küçük harf fark etmez: /Demo, /DEMO vs. hepsi /demo/'ya yönlenir.
-        const demoMatch = path.match(/^\/demo(\/.*)?$/i);
-        if (demoMatch) {
-            const rest = demoMatch[1] || '';
-            if (rest === '' || !path.startsWith('/demo/')) {
-                url.pathname = '/demo' + (rest || '/');
+        // Alt projeler (Vercel'deki vercel.json yönlendirmelerinin karşılığı):
+        //   /demo/...     -> rekabet-testi Worker'ı (service binding: REKABET)
+        //   /fintelig/... -> adm-n Worker'ı        (service binding: FINTELIG)
+        // Büyük/küçük harf ve Türkçe İ/ı farkı gözetmez: /Demo, /FİNTELİG vs.
+        // hepsi doğru adrese yönlendirilir.
+        const sub = matchSubProject(path);
+        if (sub) {
+            if (!sub.canonical) {
+                url.pathname = '/' + sub.name + (sub.rest || '/');
                 return Response.redirect(url.toString(), 302);
             }
-            return env.REKABET.fetch(request);
+            return env[sub.binding].fetch(request);
         }
 
         // API route mu?

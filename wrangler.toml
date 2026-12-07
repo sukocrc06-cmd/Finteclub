@@ -7,7 +7,11 @@ compatibility_date = "2024-11-01"
 directory = "./"
 binding = "ASSETS"
 
-# /demo isteklerini rekabet-testi Worker'ına iletmek için
+# Alt projeler: /demo -> rekabet-testi, /fintelig -> adm-n (bkz. _worker.js)
 [[services]]
 binding = "REKABET"
 service = "rekabet-testi"
+
+[[services]]
+binding = "FINTELIG"
+service = "adm-n"
