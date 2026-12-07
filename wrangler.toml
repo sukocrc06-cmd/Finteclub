@@ -6,3 +6,8 @@ compatibility_date = "2024-11-01"
 [assets]
 directory = "./"
 binding = "ASSETS"
+
+# /demo isteklerini rekabet-testi Worker'ına iletmek için
+[[services]]
+binding = "REKABET"
+service = "rekabet-testi"

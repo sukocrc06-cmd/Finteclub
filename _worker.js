@@ -25,6 +25,18 @@ export default {
         const url = new URL(request.url);
         const path = url.pathname;
 
+        // /demo -> rekabet-testi Worker'ı (service binding: REKABET)
+        // Büyük/küçük harf fark etmez: /Demo, /DEMO vs. hepsi /demo/'ya yönlenir.
+        const demoMatch = path.match(/^\/demo(\/.*)?$/i);
+        if (demoMatch) {
+            const rest = demoMatch[1] || '';
+            if (rest === '' || !path.startsWith('/demo/')) {
+                url.pathname = '/demo' + (rest || '/');
+                return Response.redirect(url.toString(), 302);
+            }
+            return env.REKABET.fetch(request);
+        }
+
         // API route mu?
         const handler = routes[path];
         if (handler) {
