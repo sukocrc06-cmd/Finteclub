@@ -6,6 +6,16 @@
   "bannerText": "FinTeLig Başvuruları Başladı!",
   "announcements": [
     {
+      "id": "a1797412258100",
+      "title": "Fikir Borsası Yeni Bölümüyle Yayında!",
+      "description": "🎙️ Ahmet Şükrü Pampal hocamızı ağırladığımız yeni bölümümüz; Kariyer Yolculuğunda İlk Köprü: Üniversite ve İş Dünyası yayında! Keyifli seyirler! 💙",
+      "category": "Genel",
+      "image": "images/1797412255257.jpg",
+      "link": "https://www.instagram.com/reel/Dg-Bg8Hor1x/?avpt=d2FmMnZoM2xuZWR2",
+      "pinned": false,
+      "date": "2026-12-16"
+    },
+    {
       "id": "a1796744617961",
       "title": "Fikir Borsası'nın Yeni Bölümü Yayında!",
       "description": "🎙️ Fikir Borsası'nda bu hafta Stratejik Yönetim Bölümü ile yayındayız! Yeni fikirler, güçlü stratejiler ve farklı bakış açılarıyla dolu bir bölüm sizlerle! 💙",
