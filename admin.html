@@ -464,6 +464,10 @@
                             </select>
                         </div>
                         <div class="field">
+                            <label for="new-date" style="font-weight: 600; color: #333;">Tarih (duyurular bu tarihe göre sıralanır)</label>
+                            <input type="date" id="new-date">
+                        </div>
+                        <div class="field">
                             <label style="font-weight: 600; color: #333;">Kısa Açıklama</label>
                             <textarea id="new-description" rows="4" placeholder="Duyuru açıklaması veya kısa içerik girin"></textarea>
                         </div>
@@ -485,6 +489,7 @@
                         </div>
                         <div>
                             <button class="btn btn-primary" id="add-announcement-btn" style="margin-top: 10px;">Yayınla</button>
+                            <button type="button" class="btn" id="cancel-announcement-edit-btn" style="margin-top: 10px; display: none;">Vazgeç</button>
                             <div id="announcement-save-status" style="font-size:0.85rem; color:#6b7280; margin-top:10px;"></div>
                         </div>
                     </div>
@@ -1053,11 +1058,29 @@
         const newImageUrl = document.getElementById('new-image-url');
         const newLink = document.getElementById('new-link');
         const newPinned = document.getElementById('new-pinned');
+        const newDate = document.getElementById('new-date');
+        const cancelAnnouncementEditBtn = document.getElementById('cancel-announcement-edit-btn');
         const addAnnouncementBtn = document.getElementById('add-announcement-btn');
         const announcementSaveStatus = document.getElementById('announcement-save-status');
         const announcementEditId = document.getElementById('announcement-edit-id');
 
         let currentData = null;
+
+        // Yerel saate göre bugün (toISOString UTC verdiği için gece 00-03 arası önceki güne düşüyordu)
+        function todayLocal() {
+            const d = new Date();
+            return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+        }
+
+        // Önce sabitlenenler, sonra tarihe göre yeniden eskiye; aynı günde son eklenen üstte
+        function compareAnnouncements(a, b) {
+            return (b.pinned ? 1 : 0) - (a.pinned ? 1 : 0)
+                || String(b.date || '').localeCompare(String(a.date || ''))
+                || String(b.id || '').localeCompare(String(a.id || ''));
+        }
+
+        newDate.value = todayLocal();
+        cancelAnnouncementEditBtn.addEventListener('click', () => resetAnnouncementForm());
 
         function showDashboard() {
             loginGate.style.display = 'none';
@@ -1221,6 +1244,7 @@
 
                 let linkSnippet = item.link ? ` — <a href="${escapeHtml(item.link)}" target="_blank" style="color: #0f766e; text-decoration: none; font-weight: 600;">Linke Git &rarr;</a>` : ' — Link Yok';
                 let categorySnippet = item.category ? `<span style="background: #e0f2fe; color: #0369a1; padding: 2px 6px; border-radius: 4px; font-size: 0.75rem; font-weight: 600; margin-right: 6px;">${escapeHtml(item.category)}</span>` : '';
+                let dateSnippet = item.date ? `<span style="color: #6b7280; font-size: 0.75rem; margin-right: 6px;">${escapeHtml(item.date.split('-').reverse().join('.'))}</span>` : '';
                 let pinSnippet = item.pinned ? `<span style="background: #fef3c7; color: #d97706; padding: 2px 6px; border-radius: 4px; font-size: 0.75rem; font-weight: 600; margin-right: 6px;">📌 Sabit</span>` : '';
                 let imgSnippet = item.image ? `<img src="${item.image}" style="width: 48px; height: 48px; object-fit: cover; border-radius: 6px; margin-right: 12px; flex-shrink: 0;" />` : `<div style="width: 48px; height: 48px; background: #f1f5f9; border-radius: 6px; margin-right: 12px; display: flex; align-items: center; justify-content: center; font-size: 1.2rem; flex-shrink: 0;">📢</div>`;
 
@@ -1230,6 +1254,7 @@
                         `<div style="display: flex; align-items: center; gap: 4px; flex-wrap: wrap; margin-bottom: 2px;">` +
                             pinSnippet +
                             categorySnippet +
+                            dateSnippet +
                             `<strong>${escapeHtml(item.title || '')}</strong>` +
                         `</div>` +
                         `<span>${escapeHtml(item.description || '')}${linkSnippet}</span>` +
@@ -1255,6 +1280,7 @@
             newDescription.value = item.description || '';
             newLink.value = item.link || '';
             newPinned.checked = !!item.pinned;
+            newDate.value = item.date || '';
 
             if (item.image) {
                 newImageUrl.value = item.image;
@@ -1265,6 +1291,7 @@
             }
 
             addAnnouncementBtn.textContent = 'Güncelle';
+            cancelAnnouncementEditBtn.style.display = '';
             newForm.scrollIntoView({ behavior: 'smooth' });
 
             updatePreview();
@@ -1280,7 +1307,9 @@
             newImageUrl.value = '';
             newLink.value = '';
             newPinned.checked = false;
+            newDate.value = todayLocal();
             addAnnouncementBtn.textContent = 'Yayınla';
+            cancelAnnouncementEditBtn.style.display = 'none';
 
             updatePreview();
             updatePreviewImage();
@@ -1353,7 +1382,7 @@
                     image: imgUrl,
                     link: linkVal,
                     pinned: isPinned,
-                    date: new Date().toISOString().slice(0, 10)
+                    date: newDate.value || todayLocal()
                 };
 
                 const isEditing = !!announcementEditId.value;
@@ -1362,22 +1391,13 @@
 
                 if (isEditing) {
                     const idx = currentData.announcements.findIndex(a => a.id === id);
-                    if (idx !== -1) {
-                        if (currentData.announcements[idx].date) {
-                            newAnn.date = currentData.announcements[idx].date;
-                        }
-                        currentData.announcements[idx] = newAnn;
-                    }
+                    if (idx === -1) throw new Error('Düzenlenen duyuru bulunamadı, silinmiş olabilir.');
+                    currentData.announcements[idx] = newAnn;
                 } else {
                     currentData.announcements.unshift(newAnn);
                 }
 
-                currentData.announcements.sort((a, b) => {
-                    const pinA = a.pinned ? 1 : 0;
-                    const pinB = b.pinned ? 1 : 0;
-                    if (pinA !== pinB) return pinB - pinA;
-                    return b.id.localeCompare(a.id);
-                });
+                currentData.announcements.sort(compareAnnouncements);
 
                 await window.saveSiteData('Duyuru güncellendi');
                 renderAnnouncements();
