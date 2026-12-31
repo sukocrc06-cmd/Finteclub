@@ -145,14 +145,14 @@
     }
 
     /* ---- Sponsorluk Ayrıcalıkları ---- */
-    #sponsorluk-dashboard .perk-row {
+    .perk-dashboard .perk-row {
         display: flex;
         align-items: center;
         gap: 14px;
         padding: 14px 0;
         border-bottom: 1px solid #eef0f4;
     }
-    #sponsorluk-dashboard .perk-row img {
+    .perk-dashboard .perk-row img {
         width: 52px;
         height: 52px;
         object-fit: contain;
@@ -162,43 +162,43 @@
         border: 1px solid #eef0f4;
         padding: 4px;
     }
-    #sponsorluk-dashboard .perk-row .p-info {
+    .perk-dashboard .perk-row .p-info {
         flex: 1;
         min-width: 0;
     }
-    #sponsorluk-dashboard .perk-row .p-info strong {
+    .perk-dashboard .perk-row .p-info strong {
         display: block;
         font-size: 0.95rem;
         color: #1a2233;
         margin-bottom: 2px;
     }
-    #sponsorluk-dashboard .perk-row .p-info span {
+    .perk-dashboard .perk-row .p-info span {
         font-size: 0.88rem;
         color: #475569;
         line-height: 1.4;
     }
-    #sponsorluk-dashboard .perk-row button.btn-delete {
+    .perk-dashboard .perk-row button.btn-delete {
         background: #fee2e2; color: #dc2626; border: none; border-radius: 6px;
         padding: 6px 10px; font-size: 0.8rem; cursor: pointer; flex-shrink: 0;
         font-weight: 600;
     }
-    #sponsorluk-dashboard .perk-row .perk-actions { display: flex; gap: 8px; flex-shrink: 0; }
-    #sponsorluk-dashboard .perk-row button.btn-edit {
+    .perk-dashboard .perk-row .perk-actions { display: flex; gap: 8px; flex-shrink: 0; }
+    .perk-dashboard .perk-row button.btn-edit {
         background: #e0f2fe; color: #0369a1; border: none; border-radius: 6px;
         padding: 6px 10px; font-size: 0.8rem; cursor: pointer; font-weight: 600;
     }
-    #sponsorluk-dashboard .perk-row button.btn-freeze {
+    .perk-dashboard .perk-row button.btn-freeze {
         background: #fef3c7; color: #b45309; border: none; border-radius: 6px;
         padding: 6px 10px; font-size: 0.8rem; cursor: pointer; font-weight: 600;
     }
-    #sponsorluk-dashboard .perk-row button.btn-unfreeze {
+    .perk-dashboard .perk-row button.btn-unfreeze {
         background: #d1fae5; color: #065f46; border: none; border-radius: 6px;
         padding: 6px 10px; font-size: 0.8rem; cursor: pointer; font-weight: 600;
     }
-    #sponsorluk-dashboard .perk-row button:hover { opacity: 0.85; }
-    #sponsorluk-dashboard .perk-row.is-frozen { opacity: 0.6; background: #f8fafc; }
-    #sponsorluk-dashboard .perk-row.is-frozen img { filter: grayscale(1); }
-    #sponsorluk-dashboard .frozen-badge {
+    .perk-dashboard .perk-row button:hover { opacity: 0.85; }
+    .perk-dashboard .perk-row.is-frozen { opacity: 0.6; background: #f8fafc; }
+    .perk-dashboard .perk-row.is-frozen img { filter: grayscale(1); }
+    .perk-dashboard .frozen-badge {
         display: inline-block; background: #e0f2fe; color: #0369a1; font-size: 0.72rem;
         font-weight: 700; padding: 2px 8px; border-radius: 999px; margin-left: 8px;
         vertical-align: middle;
@@ -280,6 +280,7 @@
             <button class="tab-btn" data-tab="etkinlikler" style="background: none; border: none; padding: 10px 16px; font-weight: 600; font-size: 0.95rem; cursor: pointer; color: #64748b; border-bottom: 3px solid transparent; transition: all 0.2s;">Etkinlikler</button>
             <button class="tab-btn" data-tab="dokumanlar" style="background: none; border: none; padding: 10px 16px; font-weight: 600; font-size: 0.95rem; cursor: pointer; color: #64748b; border-bottom: 3px solid transparent; transition: all 0.2s;">Dokümanlar &amp; Raporlar</button>
             <button class="tab-btn" data-tab="sponsorluk" style="background: none; border: none; padding: 10px 16px; font-weight: 600; font-size: 0.95rem; cursor: pointer; color: #64748b; border-bottom: 3px solid transparent; transition: all 0.2s;">Sponsorluk Ayrıcalıkları</button>
+            <button class="tab-btn" data-tab="sponsorlar" style="background: none; border: none; padding: 10px 16px; font-weight: 600; font-size: 0.95rem; cursor: pointer; color: #64748b; border-bottom: 3px solid transparent; transition: all 0.2s;">Sponsorlar</button>
             <button class="tab-btn" data-tab="inbox" style="background: none; border: none; padding: 10px 16px; font-weight: 600; font-size: 0.95rem; cursor: pointer; color: #64748b; border-bottom: 3px solid transparent; transition: all 0.2s;">Gelen Kutusu</button>
         </div>
 
@@ -834,7 +835,7 @@
 
         <!-- Tab Content 5: Sponsorluk Ayrıcalıkları -->
         <div id="tab-content-sponsorluk" class="tab-content" style="display: none;">
-            <div id="sponsorluk-dashboard">
+            <div id="sponsorluk-dashboard" class="perk-dashboard">
                 <div class="panel">
                     <div class="panel-header">
                         <h2>Sponsorluk Ayrıcalıkları</h2>
@@ -852,14 +853,6 @@
                             <label>Sponsor Seç</label>
                             <select id="perk-sponsor-select" style="width: 100%;">
                                 <option value="custom">-- Yeni / Özel Sponsor Logosu Yükle --</option>
-                                <option value="images/avukatapp.png" data-name="AvukatApp">AvukatApp</option>
-                                <option value="images/optipulse.png" data-name="OptiPulse Lab">OptiPulse Lab</option>
-                                <option value="images/hammurabi.png" data-name="Hammurabi">Hammurabi</option>
-                                <option value="images/anadolu-doner.png" data-name="Anadolu Döner">Anadolu Döner</option>
-                                <option value="images/hacibaba.png" data-name="Kahveci Hacıbaba">Kahveci Hacıbaba</option>
-                                <option value="images/muhammet-kasap.png" data-name="Muhammet Kasap">Muhammet Kasap</option>
-                                <option value="images/cubukbelediyesi.png" data-name="Çubuk Belediyesi">Çubuk Belediyesi</option>
-                                <option value="images/begum-mutfagi.png" data-name="Begüm'ün Mutfağı">Begüm'ün Mutfağı</option>
                             </select>
                         </div>
 
@@ -870,7 +863,7 @@
 
                         <div class="field">
                             <label>Sponsor / Başlık (İsteğe Bağlı)</label>
-                            <input type="text" id="perk-sponsor-name" placeholder="Örn: Anadolu Döner">
+                            <input type="text" id="perk-sponsor-name" placeholder="Örn: Kahveci Hacıbaba">
                         </div>
 
                         <div class="field">
@@ -888,6 +881,70 @@
                     <div id="perks-list" style="margin-top: 20px;">
                         <div class="empty-state" id="perks-empty">Ayrıcalıklar yükleniyor...</div>
                     </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Sponsorlar -->
+        <div id="tab-content-sponsorlar" class="tab-content" style="display: none;">
+            <div class="perk-dashboard">
+                <div class="panel">
+                    <div class="panel-header">
+                        <h2>Sponsorlar</h2>
+                        <button class="btn btn-primary" id="spn-toggle-form-btn">+ Yeni Sponsor</button>
+                    </div>
+                    <p style="color: #6b7280; font-size: 0.88rem; margin: -10px 0 20px 0;">
+                        Buradaki liste Sponsorlarımız sayfasında ve ana sayfadaki sponsor bölümünde görünür.
+                    </p>
+
+                    <div id="spn-form" style="display: none; margin-top: 10px; padding-top: 20px; border-top: 1px solid #eef0f4;">
+                        <h3 id="spn-form-title" style="margin: 0 0 16px 0; color: #14204a; font-size: 1.1rem;">Yeni Sponsor Ekle</h3>
+                        <div class="field">
+                            <label for="spn-name">Sponsor Adı</label>
+                            <input type="text" id="spn-name">
+                        </div>
+                        <div class="field">
+                            <label for="spn-tier">Kategori</label>
+                            <select id="spn-tier" style="width: 100%;">
+                                <option value="platin">Platin Sponsor</option>
+                                <option value="altin">Altın Sponsor</option>
+                                <option value="urun">Ürün ve Etkinlik Sponsoru</option>
+                            </select>
+                        </div>
+                        <div class="field">
+                            <label for="spn-logo-file">Logo <span id="spn-logo-hint"></span></label>
+                            <input type="file" id="spn-logo-file" accept="image/png,image/jpeg,image/webp,image/svg+xml">
+                        </div>
+                        <div class="field">
+                            <label for="spn-url">Logoya tıklanınca açılacak link (isteğe bağlı)</label>
+                            <input type="text" id="spn-url" placeholder="https://...">
+                        </div>
+                        <div class="field">
+                            <label for="spn-instagram">Instagram ikonu linki (isteğe bağlı)</label>
+                            <input type="text" id="spn-instagram" placeholder="https://www.instagram.com/...">
+                        </div>
+                        <div class="field">
+                            <label for="spn-linkedin">LinkedIn ikonu linki (isteğe bağlı)</label>
+                            <input type="text" id="spn-linkedin" placeholder="https://www.linkedin.com/company/...">
+                        </div>
+                        <div class="field">
+                            <label for="spn-maps">Konum ikonu linki (isteğe bağlı)</label>
+                            <input type="text" id="spn-maps" placeholder="https://maps.app.goo.gl/...">
+                        </div>
+                        <div class="field">
+                            <label for="spn-note">Kısa not (isteğe bağlı, ana sayfada logonun üzerine gelince görünür)</label>
+                            <textarea id="spn-note" rows="2" placeholder="Örn: Karagöl pikniğine ulaşımımızı güvenle sağladı."></textarea>
+                        </div>
+                        <label style="display: flex; align-items: center; gap: 8px; margin-bottom: 10px; font-size: 0.9rem; cursor: pointer;"><input type="checkbox" id="spn-show-name"> Logonun altında sponsor adı yazsın</label>
+                        <label style="display: flex; align-items: center; gap: 8px; font-size: 0.9rem; cursor: pointer;"><input type="checkbox" id="spn-round"> Logoyu yuvarlak göster</label>
+                        <div style="display: flex; justify-content: flex-end; gap: 10px; margin-top: 20px;">
+                            <button class="btn" id="spn-cancel-btn" style="background:#e5e7eb; color:#374151;">Vazgeç</button>
+                            <button class="btn btn-primary" id="spn-submit-btn">Sponsoru Kaydet</button>
+                        </div>
+                    </div>
+                    <div id="spn-status" role="status" style="font-size:0.85rem; color:#6b7280; margin-top:10px;"></div>
+
+                    <div id="spn-list" style="margin-top: 20px;"></div>
                 </div>
             </div>
         </div>
@@ -1008,6 +1065,7 @@
                 const data = d || {};
                 if (!Array.isArray(data.announcements)) data.announcements = [];
                 if (!Array.isArray(data.sponsorPerks)) data.sponsorPerks = [];
+                if (!Array.isArray(data.sponsors)) data.sponsors = [];
                 if (!Array.isArray(data.events)) data.events = [];
                 if (!Array.isArray(data.documents)) data.documents = [];
                 return data;
@@ -1740,6 +1798,16 @@
         // Düzenleme sırasında mevcut (listede olmayan) özel logoyu korumak için
         let editingLogo = '';
 
+        // Seçenekler "Sponsorlar" sekmesindeki listeden gelir
+        function fillSponsorOptions() {
+            while (sponsorSelect.options.length > 1) sponsorSelect.remove(1);
+            (perksData.sponsors || []).forEach(s => {
+                const o = new Option(s.name, s.logo);
+                o.setAttribute('data-name', s.name);
+                sponsorSelect.add(o);
+            });
+        }
+
         sponsorSelect.addEventListener('change', () => {
             if (sponsorSelect.value === 'custom') {
                 customFileRow.style.display = 'flex';
@@ -1842,6 +1910,7 @@
         });
 
         function resetForm() {
+            if (perksData) fillSponsorOptions();
             editIdInput.value = '';
             editingLogo = '';
             sponsorSelect.value = 'custom';
@@ -1858,6 +1927,7 @@
             const item = (perksData.sponsorPerks || []).find(p => p.id === id);
             if (!item) return;
 
+            fillSponsorOptions();
             editIdInput.value = id;
             editingLogo = item.logo || '';
             formTitle.textContent = 'Ayrıcalığı Düzenle';
@@ -1973,6 +2043,182 @@
                 renderPerks();
             } catch (e) {
                 alert('Hata: ' + e.message);
+            }
+        }
+    })();
+    </script>
+
+    <!-- ============ SPONSORLAR (ekle / düzenle / sil) ============ -->
+    <script>
+    (function () {
+        const $ = id => document.getElementById('spn-' + id);
+        const TIERS = { platin: 'Platin Sponsor', altin: 'Altın Sponsor', urun: 'Ürün ve Etkinlik Sponsoru' };
+        const LINKS = ['url', 'instagram', 'linkedin', 'maps'];
+        const form = $('form'), status = $('status'), list = $('list'), submitBtn = $('submit-btn');
+        const dashboardEl = document.getElementById('dashboard');
+        const tabEl = document.getElementById('tab-content-sponsorlar');
+        let siteData = null;
+        let editId = '';
+        let busy = false;
+
+        function escapeHtml(str) {
+            return String(str == null ? '' : str).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+        }
+
+        const observer = new MutationObserver(() => {
+            if (dashboardEl.style.display === 'block' && tabEl.style.display === 'block' && !siteData) load();
+        });
+        [dashboardEl, tabEl].forEach(el => observer.observe(el, { attributes: true, attributeFilter: ['style'] }));
+
+        async function load() {
+            list.innerHTML = '<div class="empty-state">Sponsorlar yükleniyor...</div>';
+            try {
+                siteData = await window.getSiteData();
+                render();
+            } catch (e) {
+                siteData = null;
+                list.innerHTML = '<div class="empty-state">Sponsorlar yüklenemedi: ' + escapeHtml(e.message) + ' (sayfayı yenileyin)</div>';
+            }
+        }
+
+        function render() {
+            list.innerHTML = siteData.sponsors.length ? '' : '<div class="empty-state">Henüz sponsor eklenmedi.</div>';
+            Object.keys(TIERS).forEach(tier => {
+                siteData.sponsors.filter(s => s.tier === tier).forEach(s => {
+                    const row = document.createElement('div');
+                    row.className = 'perk-row';
+                    row.innerHTML =
+                        `<img src="${escapeHtml(s.logo)}" alt="">` +
+                        `<div class="p-info"><strong>${escapeHtml(s.name)}</strong><span>${TIERS[tier]}</span></div>` +
+                        `<div class="perk-actions">
+                            <button class="btn-edit">Düzenle</button>
+                            <button class="btn-delete">Sil</button>
+                         </div>`;
+                    row.querySelector('.btn-edit').addEventListener('click', () => openForm(s));
+                    row.querySelector('.btn-delete').addEventListener('click', () => remove(s));
+                    list.appendChild(row);
+                });
+            });
+        }
+
+        function openForm(s) {
+            if (busy) return;
+            editId = s ? s.id : '';
+            const v = s || {};
+            $('form-title').textContent = s ? 'Sponsoru Düzenle' : 'Yeni Sponsor Ekle';
+            submitBtn.textContent = s ? 'Değişiklikleri Kaydet' : 'Sponsoru Kaydet';
+            $('logo-hint').textContent = s ? '(seçmezsen mevcut logo kalır)' : '';
+            $('name').value = v.name || '';
+            $('tier').value = v.tier || 'urun';
+            $('logo-file').value = '';
+            LINKS.forEach(k => { $(k).value = v[k] || ''; });
+            $('note').value = v.note || '';
+            $('show-name').checked = !!v.showName;
+            $('round').checked = !!v.roundLogo;
+            status.textContent = '';
+            form.style.display = 'block';
+            form.scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function closeForm() {
+            editId = '';
+            form.style.display = 'none';
+        }
+
+        function normalizeUrl(raw, label) {
+            const v = raw.trim();
+            if (!v) return '';
+            const url = /^[a-z][a-z0-9+.-]*:/i.test(v) ? v : 'https://' + v;
+            let ok = false;
+            try { ok = /^https?:$/.test(new URL(url).protocol) && !/\s/.test(url); } catch (e) {}
+            if (!ok) throw new Error('Geçersiz link: ' + label);
+            return url;
+        }
+
+        function readFileAsBase64(file) {
+            return new Promise((resolve, reject) => {
+                const reader = new FileReader();
+                reader.onload = () => resolve(reader.result.split(',')[1]);
+                reader.onerror = reject;
+                reader.readAsDataURL(file);
+            });
+        }
+
+        // Listeyi değiştirip kaydeder; kayıt başarısız olursa eski listeye döner
+        async function commit(next, message) {
+            const prev = siteData.sponsors;
+            siteData.sponsors = next;
+            try {
+                await window.saveSiteData(message);
+            } catch (e) {
+                siteData.sponsors = prev;
+                throw e;
+            }
+            render();
+        }
+
+        $('toggle-form-btn').addEventListener('click', () => {
+            if (busy) return;
+            if (form.style.display === 'block') closeForm(); else openForm(null);
+        });
+        $('cancel-btn').addEventListener('click', () => { if (!busy) { closeForm(); status.textContent = ''; } });
+
+        submitBtn.addEventListener('click', async () => {
+            if (busy) return;
+            busy = true;
+            submitBtn.disabled = true;
+            try {
+                if (!siteData) throw new Error('Veriler yüklenemedi, sayfayı yenileyin.');
+                const old = editId ? siteData.sponsors.find(s => s.id === editId) : null;
+                if (editId && !old) throw new Error('Düzenlenen sponsor bulunamadı.');
+                const name = $('name').value.trim();
+                const file = $('logo-file').files[0];
+                if (!name) throw new Error('Sponsor adı gerekli.');
+                if (!file && !(old && old.logo)) throw new Error('Logo gerekli.');
+
+                const item = {
+                    ...(old || { id: 's' + Date.now(), event: '' }),
+                    name,
+                    tier: $('tier').value,
+                    note: $('note').value.trim(),
+                    showName: $('show-name').checked,
+                    roundLogo: $('round').checked
+                };
+                LINKS.forEach(k => { item[k] = normalizeUrl($(k).value, k === 'url' ? 'logo linki' : k); });
+
+                status.textContent = 'Kaydediliyor...';
+                if (file) {
+                    const safeName = file.name.replace(/[^a-zA-Z0-9.\-_]/g, '_').replace(/\.{2,}/g, '.');
+                    const path = 'images/' + Date.now() + '-' + safeName;
+                    await window.adminUploadFile(path, await readFileAsBase64(file), 'Sponsor logosu eklendi: ' + name);
+                    item.logo = path;
+                }
+                await commit(
+                    old ? siteData.sponsors.map(s => s.id === old.id ? item : s) : siteData.sponsors.concat(item),
+                    (old ? 'Sponsor güncellendi: ' : 'Sponsor eklendi: ') + name
+                );
+                closeForm();
+                status.textContent = 'Kaydedildi. Sitede görünmesi birkaç dakika sürebilir.';
+            } catch (e) {
+                status.textContent = 'Hata: ' + e.message;
+            } finally {
+                busy = false;
+                submitBtn.disabled = false;
+            }
+        });
+
+        async function remove(s) {
+            if (busy || !confirm(`"${s.name}" sponsorlardan silinsin mi?`)) return;
+            busy = true;
+            status.textContent = 'Siliniyor...';
+            try {
+                await commit(siteData.sponsors.filter(x => x.id !== s.id), 'Sponsor silindi: ' + s.name);
+                if (editId === s.id) closeForm();
+                status.textContent = 'Sponsor silindi.';
+            } catch (e) {
+                status.textContent = 'Hata: ' + e.message;
+            } finally {
+                busy = false;
             }
         }
     })();

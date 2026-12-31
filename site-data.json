@@ -392,5 +392,105 @@
       "description": "FinTeClub üyelerine özel tüm kahve çeşitlerinde %25 indirim!",
       "frozen": false
     }
+  ],
+  "sponsors": [
+    {
+      "id": "avukatapp",
+      "name": "AvukatApp",
+      "tier": "platin",
+      "logo": "images/avukatapp.png",
+      "url": "https://avukatapp.com.tr/",
+      "instagram": "",
+      "linkedin": "",
+      "maps": "",
+      "note": "",
+      "event": "",
+      "showName": true,
+      "roundLogo": false
+    },
+    {
+      "id": "optipulse",
+      "name": "OptiPulse Lab",
+      "tier": "platin",
+      "logo": "images/optipulse.png",
+      "url": "https://optipulselab.com",
+      "instagram": "https://www.instagram.com/optipulselab",
+      "linkedin": "https://www.linkedin.com/company/optipulse-global/",
+      "maps": "",
+      "note": "",
+      "event": "",
+      "showName": false,
+      "roundLogo": false
+    },
+    {
+      "id": "hammurabi",
+      "name": "Hammurabi",
+      "tier": "altin",
+      "logo": "images/hammurabi.png",
+      "url": "https://hammurabi.tr/",
+      "instagram": "",
+      "linkedin": "",
+      "maps": "",
+      "note": "",
+      "event": "",
+      "showName": false,
+      "roundLogo": false
+    },
+    {
+      "id": "hacibaba",
+      "name": "Kahveci Hacıbaba",
+      "tier": "urun",
+      "logo": "images/hacibaba.png",
+      "url": "",
+      "instagram": "",
+      "linkedin": "",
+      "maps": "",
+      "note": "",
+      "event": "",
+      "showName": false,
+      "roundLogo": false
+    },
+    {
+      "id": "muhammet-kasap",
+      "name": "Muhammet Kasap",
+      "tier": "urun",
+      "logo": "images/muhammet-kasap.png",
+      "url": "",
+      "instagram": "",
+      "linkedin": "",
+      "maps": "",
+      "note": "Piknik etkinliğimize lezzet katan sponsorluk desteği verdi.",
+      "event": "piknik",
+      "showName": false,
+      "roundLogo": true
+    },
+    {
+      "id": "cubuk-belediyesi",
+      "name": "Çubuk Belediyesi",
+      "tier": "urun",
+      "logo": "images/cubukbelediyesi.png",
+      "url": "https://instagram.com/cubukbelediyesi",
+      "instagram": "",
+      "linkedin": "",
+      "maps": "",
+      "note": "Karagöl pikniğine ulaşımımızı güvenle sağladı.",
+      "event": "piknik",
+      "showName": false,
+      "roundLogo": false
+    },
+    {
+      "id": "begum-mutfagi",
+      "name": "Begüm'ün Mutfağı",
+      "tier": "urun",
+      "logo": "images/begum-mutfagi.png",
+      "url": "https://instagram.com/begumunmutfagidumlupınar",
+      "instagram": "",
+      "linkedin": "",
+      "maps": "",
+      "note": "",
+      "event": "",
+      "showName": false,
+      "roundLogo": false
+    }
   ]
 }
